@@ -142,9 +142,9 @@ def main():
     # 3) rutas: assets absolutos, título fuera (se pone por página)
     head = re.sub(r'<title>[^<]*</title>\n', '', head, count=1)
     head = re.sub(r'(src|href)="assets/', r'\1="/assets/', head).replace('url("assets/', 'url("/assets/')
-    body = re.sub(r'(src|href)="assets/', r'\1="/assets/', body).replace('"assets/', '"/assets/')
+    body = re.sub(r'(src|href)="assets/', r'\1="/assets/', body).replace('"assets/', '"/assets/').replace(', assets/', ', /assets/')  # segunda y siguientes entradas de srcset
     css = css.replace('url("assets/', 'url("/assets/').replace("url('assets/", "url('/assets/")
-    js = js.replace('"assets/', '"/assets/')
+    js = js.replace('"assets/', '"/assets/').replace(', assets/', ', /assets/')
 
     pre, home, pages, post = split_blocks(body)
     keys = set(pages)
