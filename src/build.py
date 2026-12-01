@@ -28,7 +28,7 @@ PUBLICADO = {  # fecha en que cada artículo se publicó con su propia direcció
     'blog-protocolos': '2026-10-29', 'blog-gerente': '2026-10-29', 'blog-facturacion': '2026-11-18', 'blog-gabinete': '2026-11-18',
     'blog-cierre-mes': '2026-11-18', 'blog-equipo': '2026-11-18', 'blog-captacion': '2026-11-18',
     'blog-plan-anual': '2026-11-20', 'blog-recepcion': '2026-11-20',
-    'gestion-clinicas-dentales': None,  # poner la fecha el día que se publique
+    'gestion-clinicas-dentales': '2026-12-01',
 }
 
 HOME = ('DEX · Gestión y dirección externa de clínicas dentales en Madrid', None)
