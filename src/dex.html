@@ -1270,6 +1270,12 @@ dialog::backdrop{background:rgba(11,11,13,.6);backdrop-filter:blur(3px)}
 .post-table table{width:100%;min-width:560px;border-collapse:collapse;font-size:.94rem;line-height:1.5}
 .post-table th{text-align:left;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);padding:10px 12px 10px 0;border-bottom:2px solid var(--ink)}
 .post-table td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line,rgba(11,11,13,.14));vertical-align:top}
+.post-video{margin:2em auto;max-width:340px;text-align:center}
+.post-video video,.f-video video{width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;display:block;background:#0B0B0D;object-fit:cover}
+.post-video figcaption{font-size:.85rem;color:var(--ink-3,#6b665d);margin-top:.6em}
+.f-video{grid-column:1/-1;margin:6px 0 0;max-width:300px}
+.f-video figcaption{font-size:.85rem;opacity:.8;margin-top:.6em}
+@media (min-width:561px){.f-video{display:flex;gap:26px;align-items:center;max-width:none}.f-video video{width:150px;flex:none}.f-video figcaption{font-size:1rem;margin:0;font-family:var(--f-display);font-style:italic}}
 .post-fig{margin:1.6em 0 .6em}
 .post-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block;background:var(--paper-2,rgba(11,11,13,.05))}
 .post-fig figcaption{font-size:.85rem;color:var(--ink-3,#6b665d);margin-top:.6em}
@@ -1580,6 +1586,8 @@ header.top{border-bottom:1px solid var(--band-line)}
           <li><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Método propio</b> con un plan de 12 meses</span></li>
           <li><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg></span><span><b>Plataforma de cliente</b> para documentación e informes</span></li>
         </ul>
+        <figure class="f-video"><video controls preload="none" playsinline poster="assets/video/dex-jose-presentacion.webp" width="720" height="1280" aria-label="Jose Rodríguez Horrillo explica por qué fundó DEX"><source src="assets/video/dex-jose-presentacion.mp4" type="video/mp4"></video><figcaption>Jose explica en un minuto por qué fundó DEX y cómo trabaja.</figcaption></figure>
+
       </article>
       <div class="doc-wrap"><p class="doc-tag">Así es un primer informe DEX</p>
       <div class="sheet" aria-label="Extracto del informe de primera visita DEX">
@@ -2321,6 +2329,7 @@ header.top{border-bottom:1px solid var(--band-line)}
     <p>Un gerente está en la clínica todos los días. Resuelve el día a día, conoce al equipo y está disponible al momento. Es la opción natural cuando el volumen de gestión diaria justifica una persona a tiempo completo.</p>
     <p>Sus costes y riesgos hay que mirarlos con calma: el salario más los costes de empresa, el tiempo hasta encontrar a la persona adecuada, el periodo de adaptación y la dependencia de una sola persona. Si se va, el conocimiento se va con ella. Y un buen gestor generalista no siempre conoce cómo funciona una clínica dental por dentro.</p>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-director-externo.webp" width="720" height="1280" aria-label="Qué hace un director externo de clínica dental"><source src="assets/video/dex-director-externo.mp4" type="video/mp4"></video><figcaption>Qué aporta un director externo frente a contratar uno a tiempo completo.</figcaption></figure>
     <aside class="post-diag" aria-label="Autodiagnóstico gratuito">
       <p class="pd-t">¿Cómo está la dirección de tu clínica?</p>
       <p class="pd-s">Hazte el autodiagnóstico gratuito: 8 preguntas, 2 minutos, y recibe tu informe con qué mejorar primero y cómo.</p>
@@ -2390,6 +2399,7 @@ header.top{border-bottom:1px solid var(--band-line)}
     <p>Es contar con alguien que hace el trabajo de un director o gerente sin contratarlo en plantilla. DEX trabaja junto a la propiedad: una reunión de dirección cada semana, visitas a la clínica, reportes el día 15 y al cierre de cada mes, y un portal donde ves el plan, las tareas y la evolución de la clínica.</p>
     <p>No sustituye a tu equipo en el día a día. Aporta método, criterio y un responsable: tu clínica ejecuta, y DEX revisa, decide contigo y responde del avance.</p>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-director-externo.webp" width="720" height="1280" aria-label="Qué hace un director externo de clínica dental"><source src="assets/video/dex-director-externo.mp4" type="video/mp4"></video><figcaption>Qué hace un director externo y cuándo tiene sentido, explicado por Jose.</figcaption></figure>
     <h3>Señales de que tu clínica necesita gestión</h3>
     <ul>
       <li>Facturas, pero no sabes con certeza cuánto gana la clínica cada mes ni por qué varía.</li>
@@ -2674,6 +2684,7 @@ header.top{border-bottom:1px solid var(--band-line)}
     <h3>2. Asigna un responsable a cada tarea</h3>
     <p>Para cada tarea, un nombre. No un puesto genérico ni «entre todos»: una persona que responde de que se haga, aunque la ayuden otras. Cuando dos personas son responsables de lo mismo, en la práctica no lo es ninguna.</p>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-equipo-roles.webp" width="720" height="1280" aria-label="Qué pasa cuando no hay roles claros en una clínica dental"><source src="assets/video/dex-equipo-roles.mp4" type="video/mp4"></video><figcaption>Jose explica qué pasa cuando las tareas no tienen un responsable y cómo resolverlo.</figcaption></figure>
     <aside class="post-diag" aria-label="Autodiagnóstico gratuito">
       <p class="pd-t">¿Cómo está tu clínica en equipo y organización?</p>
       <p class="pd-s">Hazte el autodiagnóstico gratuito: 8 preguntas, 2 minutos, y recibe tu informe con qué mejorar primero y cómo.</p>
@@ -2993,6 +3004,7 @@ header.top{border-bottom:1px solid var(--band-line)}
     </ol>
     <p>El detalle mes a mes está en <a href="#metodo">el método DEX</a>.</p>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-jose-presentacion.webp" width="720" height="1280" aria-label="Jose Rodríguez Horrillo explica por qué fundó DEX"><source src="assets/video/dex-jose-presentacion.mp4" type="video/mp4"></video><figcaption>Jose explica en un minuto por qué fundó DEX y cómo trabaja con cada clínica.</figcaption></figure>
     <aside class="post-diag" aria-label="Autodiagnóstico gratuito">
       <p class="pd-t">¿Por dónde empezaría tu clínica?</p>
       <p class="pd-s">Hazte el autodiagnóstico gratuito: 8 preguntas, 2 minutos, y recibe tu informe con las tres prioridades de tu clínica.</p>
