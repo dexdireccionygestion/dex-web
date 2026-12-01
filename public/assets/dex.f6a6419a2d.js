@@ -113,7 +113,7 @@ const CONFIG = {
   },
   /* Multimedia: añadir src (ruta o URL) cuando existan. Sin src no se muestra nada. */
   media: {
-    fundador: { src:"/assets/jose-retrato-480.webp", srcset:"/assets/jose-retrato-480.webp 480w, /assets/jose-retrato-960.webp 960w", alt:"Jose Rodríguez Horrillo, fundador y CEO de DEX" }, // [CONFIRMADO]
+    fundador: { src:"/assets/jose-retrato-480.webp", srcset:"/assets/jose-retrato-480.webp 480w, /assets/jose-retrato-960.webp 640w", alt:"Jose Rodríguez Horrillo, fundador y CEO de DEX" }, // [CONFIRMADO]
     videos: {
       presentacion: { titulo:"Vídeo de presentación de DEX", src:"", poster:"" }      // [PENDIENTE] aparece en el hero cuando exista
     }
