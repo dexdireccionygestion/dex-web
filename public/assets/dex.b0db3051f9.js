@@ -113,7 +113,7 @@ const CONFIG = {
   },
   /* Multimedia: añadir src (ruta o URL) cuando existan. Sin src no se muestra nada. */
   media: {
-    fundador: { src:"/assets/jose-rodriguez-horrillo-480.webp", alt:"Jose Rodríguez Horrillo, fundador y CEO de DEX" }, // [CONFIRMADO]
+    fundador: { src:"/assets/jose-retrato-480.webp", srcset:"/assets/jose-retrato-480.webp 480w, assets/jose-retrato-960.webp 960w", alt:"Jose Rodríguez Horrillo, fundador y CEO de DEX" }, // [CONFIRMADO]
     videos: {
       presentacion: { titulo:"Vídeo de presentación de DEX", src:"", poster:"" }      // [PENDIENTE] aparece en el hero cuando exista
     }
@@ -285,8 +285,8 @@ function renderTestimonials(){
 }
 function renderMedia(){
   const fo = CONFIG.media.fundador;
-  if(fo.src && $("#hostPhoto")) $("#hostPhoto").innerHTML = `<img src="${esc(fo.src)}" alt="" width="480" height="480" loading="lazy" decoding="async">`;
-  if(fo.src && $("#founderPhoto")) $("#founderPhoto").innerHTML = `<img src="${esc(fo.src)}" alt="${esc(fo.alt)}" width="480" height="480" loading="lazy" decoding="async">`;
+  if(fo.src && $("#hostPhoto")) $("#hostPhoto").innerHTML = `<img src="${esc(fo.src)}" alt="" width="480" height="600" loading="lazy" decoding="async">`;
+  if(fo.src && $("#founderPhoto")) $("#founderPhoto").innerHTML = `<img src="${esc(fo.src)}"${fo.srcset ? ` srcset="${esc(fo.srcset)}" sizes="150px"` : ""} alt="${esc(fo.alt)}" width="480" height="600" loading="lazy" decoding="async">`;
   const v = CONFIG.media.videos.presentacion;
   if(v.src) $("#heroVideo").innerHTML = `<button type="button" class="hero-play" data-video="presentacion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>${esc(v.titulo)}</button>`;
 }

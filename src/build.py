@@ -20,7 +20,7 @@ BASE = 'https://dexdireccionygestion.com'
 TODAY = datetime.date.today().isoformat()
 OG_IMAGE = BASE + '/assets/dex-og.jpg'
 AUTOR = {"@type": "Person", "name": "Jose Rodríguez Horrillo", "jobTitle": "Fundador y CEO de DEX Dirección y Gestión",
-         "url": BASE + '/', "image": BASE + '/assets/jose-rodriguez-horrillo.jpg'}
+         "url": BASE + '/', "image": BASE + '/assets/jose-rodriguez-horrillo-800.jpg'}
 ORG = {"@type": "Organization", "name": "DEX Dirección y Gestión", "url": BASE + '/',
        "logo": {"@type": "ImageObject", "url": BASE + '/assets/dex-icono-512.png'}}
 PUBLICADO = {  # fecha en que cada artículo se publicó con su propia dirección
