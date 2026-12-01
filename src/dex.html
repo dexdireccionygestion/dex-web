@@ -971,6 +971,7 @@ dialog::backdrop{background:rgba(11,11,13,.6);backdrop-filter:blur(3px)}
 @media (max-width:480px){.founder2{grid-template-columns:1fr}}
 .f-photo{width:150px;aspect-ratio:4/5;max-width:100%;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 80% 0%,rgba(201,201,204,.22),transparent 60%),var(--band-3);border:1px solid var(--band-line);font-family:var(--f-display);font-size:2.4rem;letter-spacing:.06em;color:rgba(244,245,247,.35)}
 .f-photo img{width:100%;height:100%;object-fit:cover}
+.f-photo picture{display:contents}
 .f-body{display:grid;gap:16px;align-content:start}
 .f-name{font-family:var(--f-display);font-size:1.5rem;line-height:1.15}
 .f-role{font-size:.85rem;color:var(--band-2);margin-top:4px}
@@ -1240,7 +1241,6 @@ dialog::backdrop{background:rgba(11,11,13,.6);backdrop-filter:blur(3px)}
   .pkc-ico{width:30px;height:30px}
   .founder2{grid-template-columns:1fr}
   .f-photo{width:64px;aspect-ratio:1;border-radius:50%;font-size:1rem}
-  .f-photo img{transform:scale(1.8);transform-origin:56% 16%}
 }
 
 .page-head .ph-title{font-size:clamp(2.2rem,4.6vw,3.8rem);max-width:20ch;line-height:1.04}
@@ -1570,7 +1570,7 @@ header.top{border-bottom:1px solid var(--band-line)}
     </div>
     <div class="proof">
       <article class="founder2">
-        <div class="f-photo" id="founderPhoto"><img src="assets/jose-retrato-480.webp" srcset="assets/jose-retrato-480.webp 480w, assets/jose-retrato-960.webp 600w" sizes="150px" alt="Jose Rodríguez Horrillo, fundador y CEO de DEX" loading="lazy" decoding="async" width="480" height="600"></div>
+        <div class="f-photo" id="founderPhoto"><picture><source media="(max-width:560px)" srcset="assets/jose-avatar-160.webp 1x, assets/jose-avatar-320.webp 2x"><img src="assets/jose-retrato-480.webp" srcset="assets/jose-retrato-480.webp 480w, assets/jose-retrato-960.webp 600w" sizes="150px" alt="Jose Rodríguez Horrillo, fundador y CEO de DEX" loading="lazy" decoding="async" width="480" height="600"></picture></div>
         <div class="f-body">
           <blockquote>“Tu clínica tendrá a alguien que haga las preguntas difíciles, ordene las prioridades y sostenga el ritmo de dirección durante todo el año.”</blockquote>
           <div class="f-sig"><p class="f-name">Jose Rodríguez Horrillo</p><p class="f-role">Fundador y CEO · DEX Dirección y Gestión</p></div>
@@ -3167,7 +3167,7 @@ const CONFIG = {
   },
   /* Multimedia: añadir src (ruta o URL) cuando existan. Sin src no se muestra nada. */
   media: {
-    fundador: { src:"assets/jose-retrato-480.webp", srcset:"assets/jose-retrato-480.webp 480w, assets/jose-retrato-960.webp 600w", alt:"Jose Rodríguez Horrillo, fundador y CEO de DEX" }, // [CONFIRMADO]
+    fundador: { src:"assets/jose-retrato-480.webp", movil:"assets/jose-avatar-160.webp 1x, assets/jose-avatar-320.webp 2x", srcset:"assets/jose-retrato-480.webp 480w, assets/jose-retrato-960.webp 600w", alt:"Jose Rodríguez Horrillo, fundador y CEO de DEX" }, // [CONFIRMADO]
     videos: {
       presentacion: { titulo:"Vídeo de presentación de DEX", src:"", poster:"" }      // [PENDIENTE] aparece en el hero cuando exista
     }
@@ -3340,7 +3340,7 @@ function renderTestimonials(){
 function renderMedia(){
   const fo = CONFIG.media.fundador;
   if(fo.src && $("#hostPhoto")) $("#hostPhoto").innerHTML = `<img src="${esc(fo.src)}" alt="" width="480" height="600" loading="lazy" decoding="async">`;
-  if(fo.src && $("#founderPhoto")) $("#founderPhoto").innerHTML = `<img src="${esc(fo.src)}"${fo.srcset ? ` srcset="${esc(fo.srcset)}" sizes="150px"` : ""} alt="${esc(fo.alt)}" width="480" height="600" loading="lazy" decoding="async">`;
+  if(fo.src && $("#founderPhoto")) $("#founderPhoto").innerHTML = `<picture>${fo.movil ? `<source media="(max-width:560px)" srcset="${esc(fo.movil)}">` : ""}<img src="${esc(fo.src)}"${fo.srcset ? ` srcset="${esc(fo.srcset)}" sizes="150px"` : ""} alt="${esc(fo.alt)}" width="480" height="600" loading="lazy" decoding="async"></picture>`;
   const v = CONFIG.media.videos.presentacion;
   if(v.src) $("#heroVideo").innerHTML = `<button type="button" class="hero-play" data-video="presentacion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>${esc(v.titulo)}</button>`;
 }
