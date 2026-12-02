@@ -1294,6 +1294,15 @@ dialog::backdrop{background:rgba(11,11,13,.6);backdrop-filter:blur(3px)}
 @keyframes fvPulse{0%{box-shadow:0 0 0 0 rgba(248,248,246,.45)}70%{box-shadow:0 0 0 16px rgba(248,248,246,0)}100%{box-shadow:0 0 0 0 rgba(248,248,246,0)}}
 @media (prefers-reduced-motion:reduce){.fv-ico{animation:none}}
 .founder2.fv-on .fv-play{display:none}
+.vrow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;margin-top:clamp(32px,5vw,56px);padding:clamp(20px,3vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg)}
+.vcard{margin:0}.vcard video{width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;display:block;background:#0B0B0D;object-fit:cover}
+.vcard .fv-ico{width:58px;height:58px;margin:-29px 0 0 -29px}
+.vcard .fv-t small{color:#E9E9EC}
+.vcard.fv-on .fv-play{display:none}
+.vr-txt h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;margin:10px 0 12px;max-width:22ch}
+.vr-txt p{color:var(--ink-2);max-width:52ch;margin:0}.vr-txt .eyebrow{margin:0}
+.vr-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
+@media (max-width:640px){.vrow{grid-template-columns:1fr}.vcard{max-width:260px;margin:0 auto;width:100%}}
 @media (min-width:1000px){#prueba .proof{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
 .founder2 .f-body blockquote{font-size:clamp(1.15rem,1.6vw,1.35rem)}
 @media (max-width:760px){.founder2{grid-template-columns:1fr}.founder2 .f-video{max-width:300px;margin:0 auto;width:100%}.founder2 .f-video figcaption{text-align:center}}
@@ -1586,6 +1595,10 @@ header.top{border-bottom:1px solid var(--band-line)}
       <p><b>Esto es justo lo que trabajamos.</b> Hablemos en un café.</p>
       <a class="btn" href="#contacto" data-track="cta_pains">Reservar mi café de 30 min <span class="arr" aria-hidden="true">→</span></a>
     </div>
+    <div class="vrow">
+      <figure class="vcard" data-vid="dex-cargar-con-todo"><div class="fv-frame"><video preload="none" playsinline poster="assets/video/dex-cargar-con-todo.webp" width="720" height="1280" aria-label="por qué trabajar más horas no arregla la clínica"><source src="assets/video/dex-cargar-con-todo.mp4" type="video/mp4"></video><button class="fv-play" type="button" aria-label="Ver el vídeo: por qué trabajar más horas no arregla la clínica, 36 segundos"><span class="fv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></figure>
+      <div class="vr-txt"><p class="eyebrow">Jose, en 36 segundos</p><h3>Trabajar más horas no lo va a arreglar.</h3><p>Si te levantas y te acuestas pensando en la clínica, Jose te cuenta las dos cosas que cambian de verdad la situación: dejar de cargar con todo y entender tu clínica como un negocio.</p></div>
+    </div>
   </div>
 </section>
 
@@ -1681,6 +1694,10 @@ header.top{border-bottom:1px solid var(--band-line)}
     <p class="milestone" style="margin-top:22px"><b>A los 90 días:</b> una clínica que sabe qué medir, qué mejorar primero y quién responde de cada avance.</p>
       <p><a class="link" href="#metodo" data-track="cta_plan">Ver el plan mes a mes →</a> &nbsp; <a class="link" href="#consultoria-clinicas-dentales" data-track="cta_landing_home">Consultoría y gestión de clínicas dentales →</a></p>
     </div>
+    <div class="vrow">
+      <figure class="vcard" data-vid="dex-cuando-director-externo"><div class="fv-frame"><video preload="none" playsinline poster="assets/video/dex-cuando-director-externo.webp" width="720" height="1280" aria-label="cuándo tiene sentido un director externo"><source src="assets/video/dex-cuando-director-externo.mp4" type="video/mp4"></video><button class="fv-play" type="button" aria-label="Ver el vídeo: cuándo tiene sentido un director externo, 1 minuto"><span class="fv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></figure>
+      <div class="vr-txt"><p class="eyebrow">Jose, en 1 minuto</p><h3>¿Tiene sentido un director externo en tu clínica?</h3><p>Si la clínica ya funciona, tiene pacientes y equipo, pero tú ya no llegas a todo, Jose explica qué hace un director externo, qué no hace y cómo se notan los resultados.</p><div class="vr-cta"><a class="btn" href="#contacto" data-track="cta_video_servicios">Reservar mi café de 30 min <span class="arr" aria-hidden="true">→</span></a><span class="micro">Videollamada. Sin compromiso.</span></div></div>
+    </div>
   </div>
 </section>
 
@@ -1692,51 +1709,6 @@ header.top{border-bottom:1px solid var(--band-line)}
     <div class="pk-dir" id="pkDir"></div>
     <div class="packs" id="packs"></div>
     <div class="implant" id="packsNote"></div>
-  </div>
-</section>
-
-<!-- 5b · GUÍAS PARA PROPIETARIOS -->
-<section id="guias" aria-labelledby="h-guias">
-  <div class="wrap">
-    <div class="faqm-head"><div><p class="eyebrow">Guías para propietarios</p><h2 id="h-guias">Lo que más nos preguntan, explicado desde dentro.</h2></div><a class="link" href="#blog" data-track="home_blog">Ver todas las guías →</a></div>
-    <div class="post-grid">
-      <a class="post-card" href="#gestion-clinicas-dentales" data-track="home_guia_gestion-clinicas-dentales">
-        <span class="pc-tag">Guía</span>
-        <h3>Gestión de clínicas dentales: guía completa en 8 áreas</h3>
-        <p>Qué mirar en cada área, qué suele fallar y por dónde empezar.</p>
-        <span class="pc-meta">Lectura de 12 min</span>
-      </a>
-      <a class="post-card" href="#blog-facturacion" data-track="home_guia_blog-facturacion">
-        <span class="pc-tag">Diagnóstico y datos</span>
-        <h3>Cómo aumentar la facturación de tu clínica dental sin captar más pacientes</h3>
-        <p>Presupuestos pendientes, huecos, revisiones y tarifas: el margen que ya tienes dentro.</p>
-        <span class="pc-meta">Lectura de 8 min</span>
-      </a>
-      <a class="post-card" href="#blog-presupuestos" data-track="home_guia_blog-presupuestos">
-        <span class="pc-tag">Primeras visitas y presupuestos</span>
-        <h3>Cómo mejorar la aceptación de presupuestos en tu clínica dental</h3>
-        <p>La mayoría de presupuestos no se pierden en la consulta, sino en los días siguientes.</p>
-        <span class="pc-meta">Lectura de 8 min</span>
-      </a>
-      <a class="post-card" href="#blog-indicadores" data-track="home_guia_blog-indicadores">
-        <span class="pc-tag">Objetivos y cuadro de mando</span>
-        <h3>Los 8 indicadores que todo propietario debería revisar cada mes</h3>
-        <p>Qué medir, cómo calcularlo y qué decisión sale de cada número.</p>
-        <span class="pc-meta">Lectura de 9 min</span>
-      </a>
-      <a class="post-card" href="#blog-gerente" data-track="home_guia_blog-gerente">
-        <span class="pc-tag">Dirección y propiedad</span>
-        <h3>Gerente en plantilla o dirección externa: cómo decidir</h3>
-        <p>Qué aporta cada opción, cuánto cuesta y cinco preguntas para elegir.</p>
-        <span class="pc-meta">Lectura de 8 min</span>
-      </a>
-      <a class="post-card" href="#consultoria-dental-madrid" data-track="home_guia_consultoria-dental-madrid">
-        <span class="pc-tag">Madrid</span>
-        <h3>Consultoría y gestión de clínicas dentales en Madrid</h3>
-        <p>Cómo trabajamos con clínicas de la Comunidad de Madrid: visitas a la clínica y trabajo en remoto.</p>
-        <span class="pc-meta">Para clínicas de Madrid</span>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -1843,6 +1815,12 @@ header.top{border-bottom:1px solid var(--band-line)}
       </div>
     </div>
   </section>
+  <section class="m-sec"><div class="wrap">
+    <div class="vrow">
+      <figure class="vcard" data-vid="dex-cuando-director-externo"><div class="fv-frame"><video preload="none" playsinline poster="assets/video/dex-cuando-director-externo.webp" width="720" height="1280" aria-label="qué hace un director externo y qué no"><source src="assets/video/dex-cuando-director-externo.mp4" type="video/mp4"></video><button class="fv-play" type="button" aria-label="Ver el vídeo: qué hace un director externo y qué no, 1 minuto"><span class="fv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></figure>
+      <div class="vr-txt"><p class="eyebrow">Jose, en 1 minuto</p><h3>Qué hace un director externo, y qué no.</h3><p>Analiza la clínica, detecta qué falla, define el plan, ordena procesos y acompaña al propietario. Las decisiones siguen siendo tuyas: se toman con datos y con orden.</p></div>
+    </div>
+</div></section>
   <section id="calendario" class="m-sec">
     <div class="wrap">
       <div class="m-head"><h2>Tu plan, si empiezas este mes</h2><p>Pulsa un mes para ver qué hacemos. Las fechas son reales y las acciones de temporada caen en su sitio.</p></div>
@@ -2503,6 +2481,7 @@ header.top{border-bottom:1px solid var(--band-line)}
     </ul>
     <p>El plan arranca el mes en que empiezas y se adapta a la temporada de tu clínica. Puedes verlo <a href="#metodo">mes a mes en el método</a>.</p>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-consultor-o-director.webp" width="720" height="1280" aria-label="Consultor o director externo: la diferencia está en el seguimiento"><source src="assets/video/dex-consultor-o-director.mp4" type="video/mp4"></video><figcaption>Saber qué cambiar es lo fácil. Por qué el seguimiento es lo que separa a un consultor de un director externo.</figcaption></figure>
     <h3>Consultoría tradicional o dirección externa</h3>
     <div class="post-table" role="region" aria-label="Comparación entre consultoría tradicional y dirección externa" tabindex="0">
     <table>
@@ -2549,6 +2528,7 @@ header.top{border-bottom:1px solid var(--band-line)}
   <article class="post wrap">
     <p class="post-lead">Cuando la facturación se estanca, el primer impulso es invertir en captación. Pero en casi todas las clínicas hay más margen dentro que fuera: pacientes que ya conoces, presupuestos que ya has entregado y horas de agenda que ya estás pagando.</p>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-por-donde-crecer.webp" width="720" height="1280" aria-label="Por dónde empezar a hacer crecer una clínica dental"><source src="assets/video/dex-por-donde-crecer.mp4" type="video/mp4"></video><figcaption>Antes de contratar, abrir otro gabinete o invertir en marketing: entender con qué recursos cuentas.</figcaption></figure>
     <h3>Primero, de dónde sale la facturación</h3>
     <p>La producción de una clínica depende de tres cosas: cuántas horas de gabinete se ocupan, cuánto se produce en cada hora y cuántos de los tratamientos propuestos acaban haciéndose. Antes de actuar, conviene saber cuál de las tres está fallando:</p>
     <ul>
@@ -2824,6 +2804,7 @@ header.top{border-bottom:1px solid var(--band-line)}
       <a class="btn btn-ghost" href="#autodiagnostico" data-track="cta_post_diag">Hacer el autodiagnóstico <span class="arr" aria-hidden="true">→</span></a>
     </aside>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-preparada-para-crecer.webp" width="720" height="1280" aria-label="¿Está tu clínica preparada para recibir más pacientes?"><source src="assets/video/dex-preparada-para-crecer.mp4" type="video/mp4"></video><figcaption>Un ejercicio: si mañana llegan 200 pacientes nuevos, ¿tu clínica está ordenada para recibirlos?</figcaption></figure>
     <h3>4. Antes de captar más, aprovecha lo que entra</h3>
     <p>Si una parte importante de las primeras visitas no acepta su presupuesto, más captación significa pagar más por el mismo problema. Revisa primero la conversión: lo explicamos en <a href="#blog-presupuestos">cómo mejorar la aceptación de presupuestos</a> y en <a href="#blog-facturacion">cómo aumentar la facturación sin captar más pacientes</a>.</p>
 
@@ -2983,6 +2964,7 @@ header.top{border-bottom:1px solid var(--band-line)}
 
     <figure class="post-fig"><img src="assets/jose-guia-720.webp" srcset="assets/jose-guia-720.webp 720w, assets/jose-guia-1200.webp 1200w" sizes="(max-width:800px) 100vw, 760px" width="1200" height="800" loading="lazy" decoding="async" alt="Jose Rodríguez Horrillo revisando datos en el portátil"><figcaption>Jose Rodríguez Horrillo, fundador de DEX y autor de esta guía.</figcaption></figure>
 
+    <figure class="post-video"><video controls preload="none" playsinline poster="assets/video/dex-crecer-con-orden.webp" width="720" height="1280" aria-label="El error más común al hacer crecer una clínica dental"><source src="assets/video/dex-crecer-con-orden.mp4" type="video/mp4"></video><figcaption>El error más común: crecer antes de ordenarse. Jose lo explica con lo que ha visto en las clínicas.</figcaption></figure>
     <h3>Antes de empezar: dirigir no es lo mismo que atender</h3>
     <p>En la mayoría de clínicas, el propietario es a la vez el doctor con más agenda y la persona que toma todas las decisiones de gestión. La gestión se hace entonces en los huecos: entre paciente y paciente, al final del día o el fin de semana. El primer paso es reservarle un tiempo fijo, aunque sea una hora a la semana, y decidir qué se mira en ese tiempo. Las ocho áreas de esta guía son ese «qué».</p>
 
@@ -3325,11 +3307,12 @@ function initAnalytics(){
   document.head.appendChild(s);
 }
 document.addEventListener("click", e => { const t = e.target.closest("[data-track]"); if(t) track("cta_click",{id:t.dataset.track}); });
+document.addEventListener("play", e => { const v = e.target; if(v.tagName === "VIDEO" && v.closest(".post-video") && !v.dataset.tracked){ v.dataset.tracked = "1"; track("video_play",{id:(v.querySelector("source")?.getAttribute("src")||"").split("/").pop().replace(".mp4","")}); } }, true);
 document.addEventListener("click", e => {
   const b = e.target.closest(".fv-play"); if(!b) return;
-  const fig = b.closest(".f-video"), v = fig.querySelector("video");
-  v.controls = true; fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
-  v.play().catch(()=>{}); track("video_play",{id:"jose-presentacion-portada"});
+  const fig = b.closest(".f-video, .vcard"), v = fig.querySelector("video");
+  v.controls = true; fig.classList.add("fv-on"); fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
+  v.play().catch(()=>{}); track("video_play",{id: fig.dataset.vid || "dex-jose-presentacion"});
 });
 
 const ICONS = {

@@ -188,11 +188,12 @@ function initAnalytics(){
   document.head.appendChild(s);
 }
 document.addEventListener("click", e => { const t = e.target.closest("[data-track]"); if(t) track("cta_click",{id:t.dataset.track}); });
+document.addEventListener("play", e => { const v = e.target; if(v.tagName === "VIDEO" && v.closest(".post-video") && !v.dataset.tracked){ v.dataset.tracked = "1"; track("video_play",{id:(v.querySelector("source")?.getAttribute("src")||"").split("/").pop().replace(".mp4","")}); } }, true);
 document.addEventListener("click", e => {
   const b = e.target.closest(".fv-play"); if(!b) return;
-  const fig = b.closest(".f-video"), v = fig.querySelector("video");
-  v.controls = true; fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
-  v.play().catch(()=>{}); track("video_play",{id:"jose-presentacion-portada"});
+  const fig = b.closest(".f-video, .vcard"), v = fig.querySelector("video");
+  v.controls = true; fig.classList.add("fv-on"); fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
+  v.play().catch(()=>{}); track("video_play",{id: fig.dataset.vid || "dex-jose-presentacion"});
 });
 
 const ICONS = {

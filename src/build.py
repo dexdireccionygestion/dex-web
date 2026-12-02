@@ -70,33 +70,40 @@ BREAD_NAMES = {'blog': 'Blog'}
 LEGALES = {'aviso-legal', 'privacidad', 'cookies'}  # noindex y fuera del sitemap
 LASTMOD = ROOT / 'src' / 'lastmod.json'  # huella del contenido de cada página y fecha del último cambio real
 # Vídeos: página → (archivo, título, descripción, fecha de subida, duración ISO)
-VIDEOS = {
-    '': ('dex-jose-presentacion', 'Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica en qué consiste la dirección externa de clínicas dentales.', '2026-12-01'),
-    'consultoria-dental-madrid': ('dex-jose-presentacion', 'Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica en qué consiste la dirección externa de clínicas dentales.', '2026-12-01'),
-    'consultoria-clinicas-dentales': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
-    'blog-gerente': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
-    'blog-equipo': ('dex-equipo-roles', 'Funciones y responsables en el equipo de una clínica dental', 'Jose Rodríguez Horrillo explica cómo repartir funciones y responsables en el equipo de una clínica dental.', '2026-12-01'),
+V = {  # archivo → (título, descripción, fecha)
+    'dex-jose-presentacion': ('Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica por qué fundó DEX y cómo trabaja con cada clínica dental.', '2026-12-01'),
+    'dex-director-externo': ('Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
+    'dex-equipo-roles': ('Funciones y responsables en el equipo de una clínica dental', 'Jose Rodríguez Horrillo explica qué pasa cuando las tareas no tienen un responsable y cómo resolverlo.', '2026-12-01'),
+    'dex-cargar-con-todo': ('Por qué trabajar más horas no arregla tu clínica dental', 'Jose Rodríguez Horrillo explica por qué el propietario que carga con todo no lo soluciona trabajando más horas, y qué cambia de verdad la situación.', '2026-12-02'),
+    'dex-cuando-director-externo': ('¿Cuándo tiene sentido un director externo en una clínica dental?', 'Cuándo tiene sentido un director externo, qué hace (analiza, detecta qué falla, define un plan, ordena procesos y acompaña) y qué no hace.', '2026-12-02'),
+    'dex-por-donde-crecer': ('Por dónde empezar a hacer crecer una clínica dental', 'Antes de contratar, abrir otro gabinete o invertir en marketing: entender con qué recursos cuenta la clínica y cómo sacarles partido.', '2026-12-02'),
+    'dex-preparada-para-crecer': ('¿Está tu clínica dental preparada para recibir más pacientes?', 'Un ejercicio práctico: si mañana llegan 200 pacientes nuevos, ¿la agenda, los presupuestos y el equipo están preparados para recibirlos?', '2026-12-02'),
+    'dex-crecer-con-orden': ('El error más común al hacer crecer una clínica dental', 'Jose Rodríguez Horrillo explica el error más común en las clínicas que empiezan a crecer: crecer antes de ordenarse, y por qué nació DEX.', '2026-12-02'),
+    'dex-consultor-o-director': ('¿Consultor o director externo para tu clínica dental?', 'Por qué el acompañamiento y el seguimiento son lo que diferencia a un director externo de un consultor en una clínica dental.', '2026-12-02'),
 }
 
 
-def video_ld(key):
-    v = VIDEOS.get(key)
-    if not v:
-        return None
-    f = OUT / 'assets' / 'video' / f'{v[0]}.mp4'
-    dur = None
-    try:
-        sec = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)],
-                                   capture_output=True, text=True, check=True).stdout.strip())
-        dur = f'PT{int(sec // 60)}M{int(round(sec % 60))}S'
-    except Exception:
-        pass
-    ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": v[1], "description": v[2],
-          "thumbnailUrl": f'{BASE}/assets/video/{v[0]}.webp', "contentUrl": f'{BASE}/assets/video/{v[0]}.mp4',
-          "uploadDate": v[3] + 'T09:00:00+01:00', "inLanguage": "es-ES", "publisher": ORG}
-    if dur:
-        ld["duration"] = dur
-    return ld
+def video_ld(html_block):
+    """Un VideoObject por cada vídeo que aparece en la página."""
+    out = []
+    for f in dict.fromkeys(re.findall(r'assets/video/([a-z0-9-]+)\.mp4', html_block)):
+        v = V.get(f)
+        if not v:
+            continue
+        dur = None
+        try:
+            sec = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(SRC_ASSETS / 'video' / f'{f}.mp4')],
+                                       capture_output=True, text=True, check=True).stdout.strip())
+            dur = f'PT{int(sec // 60)}M{int(round(sec % 60))}S'
+        except Exception:
+            pass
+        ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": v[0], "description": v[1],
+              "thumbnailUrl": f'{BASE}/assets/video/{f}.webp', "contentUrl": f'{BASE}/assets/video/{f}.mp4',
+              "uploadDate": v[2] + 'T09:00:00+01:00', "inLanguage": "es-ES", "publisher": ORG}
+        if dur:
+            ld["duration"] = dur
+        out.append(ld)
+    return out
 
 
 def config_data(js):
@@ -261,8 +268,7 @@ def main():
     home_desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)">', head).group(1))
     home_ld = [{"@context": "https://schema.org", "@graph": org_nodes + [
         {"@type": "WebSite", "name": "DEX Dirección y Gestión", "url": BASE + '/', "inLanguage": "es-ES"}]}]
-    if video_ld(''):
-        home_ld.append(video_ld(''))
+    home_ld += video_ld(home)
     (OUT / 'index.html').write_text(doc(HOME[0], home_desc, BASE + '/', home, home_ld))
     marcas = json.loads(LASTMOD.read_text()) if LASTMOD.exists() else {}
 
@@ -322,8 +328,7 @@ def main():
                         "serviceType": "Dirección y gestión externa de clínicas dentales", "provider": ORG,
                         "areaServed": {"@type": "AdministrativeArea", "name": "Comunidad de Madrid"},
                         "url": url, "description": desc})
-        if video_ld(key):
-            lds.append(video_ld(key))
+        lds += video_ld(blk)
         d = OUT / key
         d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(doc(title, desc, url, main_html, lds, robots='noindex, follow' if key in LEGALES else None))
