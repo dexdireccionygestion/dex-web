@@ -17,13 +17,15 @@ const pagina = (titulo, cuerpo) => ({
   headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
   body: `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(titulo)} · DEX</title>
-<style>body{margin:0;background:#F4F1EA;color:#0B0B0D;font:17px/1.6 Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
-main{max-width:520px;background:#FBFAF7;border:1px solid #e3ddd1;border-radius:14px;padding:32px}
-.l{font:400 26px Georgia,serif;letter-spacing:.3em;margin:0}.s{font:600 10px Arial,sans-serif;letter-spacing:.32em;margin:4px 0 26px}
-h1{font:400 28px Georgia,serif;margin:0 0 12px}p{margin:0 0 16px;color:#2b2a27}
-button{background:#0B0B0D;color:#F8F8F6;border:0;border-radius:999px;font:600 16px Arial,sans-serif;padding:14px 26px;cursor:pointer}
-a{color:#0B0B0D}</style></head>
-<body><main><p class="l">DEX</p><p class="s">DIRECCIÓN EXTERNA</p>${cuerpo}</main></body></html>`,
+<style>@font-face{font-family:"Playfair Display";font-weight:400 600;src:url("/assets/fonts/playfair-display.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 600;src:url("/assets/fonts/instrument-sans.woff2") format("woff2")}
+body{margin:0;background:#F4F1EA;color:#0B0B0D;font:17px/1.65 "Instrument Sans","Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
+main{max-width:520px;background:#fff;border:1px solid #E4E1DA;border-radius:10px;padding:40px}
+.l{font:400 30px "Playfair Display",Georgia,serif;letter-spacing:.32em;margin:0}.bar{width:22px;height:1px;background:#0B0B0D;margin:7px 0 6px}.s{font:600 9px "Instrument Sans",Arial,sans-serif;letter-spacing:.38em;margin:0 0 30px}
+h1{font:400 32px/1.15 "Playfair Display",Georgia,serif;margin:0 0 14px}p{margin:0 0 16px;color:#4A4A4F}
+button{background:#0B0B0D;color:#FBFAF7;border:0;border-radius:999px;font:600 15px "Instrument Sans",Arial,sans-serif;padding:15px 28px;cursor:pointer}
+a{color:#0B0B0D;font-weight:600}</style></head>
+<body><main><p class="l">DEX</p><div class="bar"></div><p class="s">DIRECCIÓN EXTERNA</p>${cuerpo}</main></body></html>`,
 });
 
 async function cancelar(id) {

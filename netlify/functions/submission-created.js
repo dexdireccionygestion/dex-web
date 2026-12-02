@@ -16,6 +16,7 @@
  * Si faltan EMAIL_PROVIDER, EMAIL_API_KEY o EMAIL_FROM, la función no envía nada (Jose sigue recibiendo el aviso de Netlify).
  */
 const { enlaceBaja } = require('../lib/baja');
+const { plantilla, P, EYEBROW, H2, LINK, BTN, CHECKS, CAJA, PIE_LINK, C, DISPLAY, BODY } = require('../lib/plantilla');
 const SITE = 'https://dexdireccionygestion.com';
 const UTM = 'utm_source=informe-autodiagnostico&utm_medium=email';
 
@@ -74,61 +75,42 @@ function informe(d, baja) {
   const score = Math.max(0, Math.min(100, parseInt(d.puntuacion, 10) || 0));
   const areas = Array.isArray(d.areas) ? d.areas : [];
   const prioridades = (Array.isArray(d.prioridades) ? d.prioridades : []).filter(a => AREAS[a]).slice(0, 3);
-  const color = e => e === 'Prioridad' ? '#9a3b2e' : e === 'Mejorable' ? '#8a6d1f' : '#3d6b46';
+  const color = e => e === 'Prioridad' ? C.prio : e === 'Mejorable' ? C.warn : C.ok;
   const asunto = `Tu autodiagnóstico DEX: ${score}/100 · ${d.nivel || ''}`.trim();
 
   const pri = prioridades.map((a, k) => {
     const A = AREAS[a];
-    return `<tr><td style="padding:18px 0;border-top:1px solid #e3ddd1">
-      <p style="margin:0 0 6px;font:600 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b665d">Prioridad ${k + 1}</p>
-      <p style="margin:0 0 10px;font:400 21px Georgia,serif;color:#0B0B0D">${esc(a)}</p>
-      <p style="margin:0 0 6px;font:600 14px Arial,sans-serif;color:#0B0B0D">Qué puedes hacer este mes</p>
-      <ul style="margin:0 0 12px;padding-left:18px;font:15px/1.55 Arial,sans-serif;color:#2b2a27">${A.acciones.map(x => `<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>
-      <p style="margin:0;font:15px Arial,sans-serif"><a href="${url(A.lectura[0] + '/')}" style="color:#0B0B0D">Lee: ${esc(A.lectura[1])} →</a></p>
+    return `<tr><td style="padding:22px 0 18px;border-top:1px solid ${C.line}">
+      ${EYEBROW(`Prioridad ${k + 1}`)}
+      ${H2(esc(a))}
+      <p style="margin:0 0 8px;font-family:${BODY};font-size:14px;font-weight:600;color:${C.ink}">Qué puedes hacer este mes</p>
+      ${CHECKS(A.acciones.map(esc))}
+      <p style="margin:0;font-family:${BODY};font-size:15px">${LINK(url(A.lectura[0] + '/'), `Lee: ${esc(A.lectura[1])} &rarr;`)}</p>
     </td></tr>`;
   }).join('');
 
-  const filas = areas.map(a => `<tr><td style="padding:7px 0;border-top:1px solid #eee8dc;font:14px Arial,sans-serif;color:#2b2a27">${esc(a.area)}</td><td style="padding:7px 0;border-top:1px solid #eee8dc;font:600 13px Arial,sans-serif;color:${color(a.estado)};text-align:right">${esc(a.estado)}</td></tr>`).join('');
+  const filas = areas.map(a => `<tr><td style="padding:10px 0;border-top:1px solid ${C.line};font-family:${BODY};font-size:15px;color:${C.ink}">${esc(a.area)}</td><td style="padding:10px 0;border-top:1px solid ${C.line};font-family:${BODY};font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${color(a.estado)};text-align:right">${esc(a.estado)}</td></tr>`).join('');
 
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(asunto)}</title></head>
-<body style="margin:0;background:#F4F1EA;padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FBFAF7;border:1px solid #e3ddd1;border-radius:14px">
-<tr><td style="padding:32px 32px 8px">
-  <p style="margin:0 0 4px;font:400 26px Georgia,serif;letter-spacing:.3em;color:#0B0B0D">DEX</p>
-  <p style="margin:0 0 26px;font:600 10px Arial,sans-serif;letter-spacing:.32em;color:#0B0B0D">DIRECCIÓN EXTERNA</p>
-  <p style="margin:0 0 14px;font:16px/1.6 Arial,sans-serif;color:#2b2a27">Hola:</p>
-  <p style="margin:0 0 22px;font:16px/1.6 Arial,sans-serif;color:#2b2a27">Aquí tienes el informe de tu autodiagnóstico. Es orientativo y se basa solo en tus respuestas, pero ya dice mucho de por dónde empezar.</p>
-  <table role="presentation" width="100%" style="background:#0B0B0D;border-radius:12px"><tr><td style="padding:24px 26px">
-    <p style="margin:0 0 4px;font:600 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#bdb6a8">Tu puntuación</p>
-    <p style="margin:0 0 6px;font:400 44px Georgia,serif;color:#F8F8F6">${score}<span style="font-size:18px;color:#bdb6a8"> / 100</span></p>
-    <p style="margin:0 0 6px;font:400 20px Georgia,serif;color:#F8F8F6">${esc(d.nivel || '')}</p>
-    <p style="margin:0;font:15px/1.5 Arial,sans-serif;color:#d9d4c9">${esc(NIVEL_TXT(score))}</p>
-  </td></tr></table>
-</td></tr>
-<tr><td style="padding:22px 32px 0">
-  <p style="margin:0 0 4px;font:400 22px Georgia,serif;color:#0B0B0D">Por dónde empezaríamos</p>
-  <table role="presentation" width="100%">${pri}</table>
-</td></tr>
-<tr><td style="padding:12px 32px 0">
-  <p style="margin:0 0 8px;font:400 18px Georgia,serif;color:#0B0B0D">Tus ocho áreas</p>
-  <table role="presentation" width="100%">${filas}</table>
-</td></tr>
-<tr><td style="padding:26px 32px 8px">
-  <table role="presentation" width="100%" style="background:#F1EEE7;border-radius:12px"><tr><td style="padding:22px 24px">
-    <p style="margin:0 0 8px;font:400 20px Georgia,serif;color:#0B0B0D">¿Lo revisamos juntos?</p>
-    <p style="margin:0 0 16px;font:15px/1.55 Arial,sans-serif;color:#2b2a27">En una videollamada de 30 minutos repasamos tu resultado, te doy una primera visión externa de qué haría primero en tu clínica y te digo con franqueza si DEX encaja o no. Sin compromiso.</p>
-    <a href="${SITE}/?${UTM}#contacto" style="display:inline-block;background:#0B0B0D;color:#F8F8F6;text-decoration:none;font:600 15px Arial,sans-serif;padding:14px 24px;border-radius:999px">Reservar mi café de 30 min →</a>
-    ${d.id ? `<p style="margin:14px 0 0;font:13px Arial,sans-serif;color:#6b665d">Al reservar, indica tu código <b>${esc(d.id)}</b> y tendré tus respuestas delante.</p>` : ''}
-  </td></tr></table>
-</td></tr>
-<tr><td style="padding:22px 32px 30px">
-  <p style="margin:0 0 4px;font:15px/1.5 Arial,sans-serif;color:#2b2a27">Un saludo,</p>
-  <p style="margin:0;font:600 15px Arial,sans-serif;color:#0B0B0D">Jose Rodríguez Horrillo</p>
-  <p style="margin:0 0 18px;font:14px Arial,sans-serif;color:#6b665d">Fundador de DEX · Dirección y gestión de clínicas dentales</p>
-  <p style="margin:0;font:12px/1.5 Arial,sans-serif;color:#8a8478">Recibes este correo porque lo pediste al hacer el autodiagnóstico en <a href="${SITE}/" style="color:#8a8478">dexdireccionygestion.com</a>. Si respondes a este mensaje, me llega directamente. <a href="${SITE}/privacidad/" style="color:#8a8478">Política de privacidad</a>.${baja ? ` Si no quieres recibir los correos de seguimiento ni los artículos, <a href="${esc(baja)}" style="color:#8a8478">date de baja aquí</a>.` : ''}</p>
-</td></tr>
-</table></td></tr></table></body></html>`;
+  const cuerpo = P('Hola:') +
+    P('Aquí tienes el informe de tu autodiagnóstico. Es orientativo y se basa solo en tus respuestas, pero ya dice mucho de por dónde empezar.') +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 34px;background:${C.ink};border-radius:10px"><tr><td style="padding:28px 28px 26px">
+      ${EYEBROW('Tu puntuación', '#A9A9AE')}
+      <p style="margin:0 0 4px;font-family:${DISPLAY};font-size:52px;line-height:1;color:#F8F8F6">${score}<span style="font-family:${BODY};font-size:16px;color:#A9A9AE">&nbsp;/ 100</span></p>
+      <p style="margin:10px 0 8px;font-family:${DISPLAY};font-style:italic;font-size:22px;color:#F8F8F6">${esc(d.nivel || '')}</p>
+      <p style="margin:0;font-family:${BODY};font-size:15px;line-height:1.55;color:#C9C9CC">${esc(NIVEL_TXT(score))}</p>
+    </td></tr></table>` +
+    `<p style="margin:0 0 14px;font-family:${DISPLAY};font-size:28px;line-height:1.15;color:${C.ink}">Por dónde <em style="color:${C.ink2}">empezaríamos</em></p>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${pri}</table>` +
+    `<p style="margin:26px 0 10px;font-family:${DISPLAY};font-size:22px;color:${C.ink}">Tus ocho áreas</p>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 30px">${filas}</table>` +
+    CAJA(H2('¿Lo revisamos juntos?') +
+      P('En una videollamada de 30 minutos repasamos tu resultado, te doy una primera visión externa de qué haría primero en tu clínica y te digo con franqueza si DEX encaja o no. Sin compromiso.', 'font-size:15px') +
+      BTN(`${SITE}/?${UTM}#contacto`, 'Reservar mi café de 30 min') +
+      (d.id ? P(`Al reservar, indica tu código <b style="color:${C.ink}">${esc(d.id)}</b> y tendré tus respuestas delante.`, `font-size:13px;color:${C.ink3};margin-top:-8px`) : ''));
+
+  const pie = `Recibes este correo porque lo pediste al hacer el autodiagnóstico en dexdireccionygestion.com. Si respondes, me llega directamente. ${PIE_LINK(`${SITE}/privacidad/`, 'Política de privacidad')}.${baja ? ` ${PIE_LINK(esc(baja), 'Darme de baja')} de los seguimientos y artículos.` : ''}`;
+  const html = plantilla({ asunto, previa: `${score}/100 · ${d.nivel || ''}. Tus tres prioridades y qué hacer este mes.`, eyebrow: 'Tu autodiagnóstico',
+    titulo: 'Tu informe,', cursiva: 'y por dónde empezar.', cuerpo, pie, utm: UTM });
 
   const text = [
     'Tu autodiagnóstico DEX', '',
@@ -160,24 +142,10 @@ function aLas9(dias, desde = new Date()) {
   return new Date(guess.getTime() - (h - 9) * 36e5).toISOString();
 }
 
-function marco(asunto, cuerpo, pie) {
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(asunto)}</title></head>
-<body style="margin:0;background:#F4F1EA;padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FBFAF7;border:1px solid #e3ddd1;border-radius:14px">
-<tr><td style="padding:32px">
-  <p style="margin:0 0 4px;font:400 26px Georgia,serif;letter-spacing:.3em;color:#0B0B0D">DEX</p>
-  <p style="margin:0 0 26px;font:600 10px Arial,sans-serif;letter-spacing:.32em;color:#0B0B0D">DIRECCIÓN EXTERNA</p>
-  ${cuerpo}
-  <p style="margin:22px 0 4px;font:15px/1.5 Arial,sans-serif;color:#2b2a27">Un saludo,</p>
-  <p style="margin:0;font:600 15px Arial,sans-serif;color:#0B0B0D">Jose Rodríguez Horrillo</p>
-  <p style="margin:0 0 18px;font:14px Arial,sans-serif;color:#6b665d">Fundador de DEX · Dirección y gestión de clínicas dentales</p>
-  <p style="margin:0;font:12px/1.5 Arial,sans-serif;color:#8a8478">${pie}</p>
-</td></tr></table></td></tr></table></body></html>`;
+function marco(asunto, cuerpo, pie, o = {}) {
+  return plantilla({ asunto, cuerpo, pie, ...o });
 }
-const P = t => `<p style="margin:0 0 14px;font:16px/1.6 Arial,sans-serif;color:#2b2a27">${t}</p>`;
-const BTN = (href, t) => `<p style="margin:8px 0 20px"><a href="${href}" style="display:inline-block;background:#0B0B0D;color:#F8F8F6;text-decoration:none;font:600 15px Arial,sans-serif;padding:14px 24px;border-radius:999px">${t}</a></p>`;
-const pieSeq = baja => `Recibes este correo porque, al hacer el autodiagnóstico en <a href="${SITE}/" style="color:#8a8478">dexdireccionygestion.com</a>, pediste recibir el seguimiento de tu informe y un artículo al mes. Si respondes, me llega directamente. <a href="${esc(baja)}" style="color:#8a8478">Darme de baja</a> · <a href="${SITE}/privacidad/" style="color:#8a8478">Privacidad</a>.`;
+const pieSeq = baja => `Recibes este correo porque, al hacer el autodiagnóstico en dexdireccionygestion.com, pediste recibir el seguimiento de tu informe y un artículo al mes. Si respondes, me llega directamente. ${PIE_LINK(esc(baja), 'Darme de baja')} · ${PIE_LINK(`${SITE}/privacidad/`, 'Privacidad')}.`;
 const UTM_SEQ = n => `utm_source=seguimiento-${n}&utm_medium=email`;
 const urlSeq = (path, n) => `${SITE}/${path}?${UTM_SEQ(n)}`;
 
@@ -188,15 +156,16 @@ function seguimiento1(d, baja) {
   const asunto = `Tu primera prioridad: ${a.toLowerCase()}`;
   const cuerpo = P('Hola:') +
     P(`Hace un par de días hiciste el autodiagnóstico de DEX y tu primera prioridad salió en <b>${esc(a)}</b>. Te escribo para ayudarte a dar el primer paso, que suele ser el más difícil.`) +
-    P(`<b>Por qué importa.</b> ${esc(A.porque)}`) +
-    P(`<b>Tu primer paso, esta semana.</b> ${esc(A.paso)}`) +
+    CAJA(EYEBROW('Por qué importa') + P(esc(A.porque)) + EYEBROW('Tu primer paso, esta semana') + P(esc(A.paso), `color:${C.ink}`)) +
+    '<div style="height:16px;line-height:16px;font-size:0">&nbsp;</div>' +
     P(`Si quieres ir un poco más allá, en este artículo lo explico con más detalle:`) +
-    `<p style="margin:0 0 20px;font:16px Arial,sans-serif"><a href="${urlSeq(A.lectura[0] + '/', 1)}" style="color:#0B0B0D">${esc(A.lectura[1])} →</a></p>` +
+    BTN(urlSeq(A.lectura[0] + '/', 1), esc(A.lectura[1])) +
     P('Y si te ayuda contármelo, respóndeme a este correo con lo que hayas encontrado. Lo leo yo.');
   const text = ['Hola:', '', `Hace un par de días hiciste el autodiagnóstico de DEX y tu primera prioridad salió en ${a}. Te escribo para ayudarte a dar el primer paso, que suele ser el más difícil.`, '',
     `Por qué importa. ${A.porque}`, '', `Tu primer paso, esta semana. ${A.paso}`, '', `Más detalle: ${A.lectura[1]} → ${urlSeq(A.lectura[0] + '/', 1)}`, '',
     'Y si te ayuda contármelo, respóndeme a este correo con lo que hayas encontrado. Lo leo yo.', '', 'Jose Rodríguez Horrillo · DEX', '', `Darme de baja: ${baja}`].join('\n');
-  return { asunto, html: marco(asunto, cuerpo, pieSeq(baja)), text };
+  return { asunto, html: marco(asunto, cuerpo, pieSeq(baja), { utm: UTM_SEQ(1), eyebrow: 'Tu autodiagnóstico · 1 de 2',
+    titulo: 'Tu primera prioridad:', cursiva: esc(a.toLowerCase()) + '.', previa: `Por qué importa y tu primer paso esta semana en ${a.toLowerCase()}.` }), text };
 }
 
 function seguimiento2(d, baja) {
@@ -205,20 +174,21 @@ function seguimiento2(d, baja) {
   const resto = pri.slice(1, 3);
   const asunto = `¿Cómo vas con ${pri[0].toLowerCase()}?`;
   const lista = resto.length ? P('Cuando lo tengas en marcha, estas son tus otras dos prioridades y por dónde empezar con cada una:') +
-    `<ul style="margin:0 0 18px;padding-left:18px;font:15px/1.6 Arial,sans-serif;color:#2b2a27">${resto.map(a => `<li style="margin-bottom:8px"><b>${esc(a)}.</b> ${esc(AREAS[a].paso)} <a href="${urlSeq(AREAS[a].lectura[0] + '/', 2)}" style="color:#0B0B0D">Leer más →</a></li>`).join('')}</ul>` : '';
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">${resto.map((a, k) => `<tr><td style="padding:20px 0 6px;border-top:1px solid ${C.line}">${EYEBROW(`Prioridad ${k + 2}`)}${H2(esc(a))}${P(esc(AREAS[a].paso), 'font-size:15px')}<p style="margin:0 0 12px;font-family:${BODY};font-size:15px">${LINK(urlSeq(AREAS[a].lectura[0] + '/', 2), 'Leer más &rarr;')}</p></td></tr>`).join('')}</table>` : '';
   const cuerpo = P('Hola:') +
     P(`Hace unos días te propuse un primer paso en <b>${esc(pri[0])}</b>. ¿Has podido darlo? Si no, no pasa nada: en una clínica siempre hay algo urgente que se cruza. Lo importante es no perderlo de vista.`) +
     lista +
     P(`Si prefieres verlo con alguien de fuera, te ofrezco un café de 30 minutos por videollamada. Repasamos tu resultado, te digo qué haría primero en tu clínica y, con franqueza, si DEX encaja o no. Sin compromiso.`) +
-    BTN(`${SITE}/?${UTM_SEQ(2)}#contacto`, 'Reservar mi café de 30 min →') +
-    (d.id ? P(`<span style="font-size:14px;color:#6b665d">Al reservar, indica tu código <b>${esc(d.id)}</b> y tendré tus respuestas delante.</span>`) : '') +
+    BTN(`${SITE}/?${UTM_SEQ(2)}#contacto`, 'Reservar mi café de 30 min') +
+    (d.id ? P(`Al reservar, indica tu código <b style="color:${C.ink}">${esc(d.id)}</b> y tendré tus respuestas delante.`, `font-size:13px;color:${C.ink3};margin-top:-8px`) : '') +
     P('Este es el último correo sobre tu informe. A partir de ahora solo recibirás un artículo práctico al mes.');
   const text = ['Hola:', '', `Hace unos días te propuse un primer paso en ${pri[0]}. ¿Has podido darlo? Si no, no pasa nada: en una clínica siempre hay algo urgente que se cruza. Lo importante es no perderlo de vista.`, '',
     ...(resto.length ? ['Tus otras dos prioridades:', ...resto.map(a => `- ${a}. ${AREAS[a].paso} → ${urlSeq(AREAS[a].lectura[0] + '/', 2)}`), ''] : []),
     'Si prefieres verlo con alguien de fuera, te ofrezco un café de 30 minutos por videollamada, sin compromiso:', `${SITE}/?${UTM_SEQ(2)}#contacto`,
     d.id ? `Al reservar, indica tu código ${d.id}.` : '', '', 'Este es el último correo sobre tu informe. A partir de ahora solo recibirás un artículo práctico al mes.', '',
     'Jose Rodríguez Horrillo · DEX', '', `Darme de baja: ${baja}`].join('\n');
-  return { asunto, html: marco(asunto, cuerpo, pieSeq(baja)), text };
+  return { asunto, html: marco(asunto, cuerpo, pieSeq(baja), { utm: UTM_SEQ(2), eyebrow: 'Tu autodiagnóstico · 2 de 2',
+    titulo: '¿Cómo vas con', cursiva: esc(pri[0].toLowerCase()) + '?', previa: 'Tus otras dos prioridades y un café de 30 minutos si lo quieres ver con alguien de fuera.' }), text };
 }
 
 /* Programa la secuencia en Resend. Se crean del último al primero para que cada enlace de baja
@@ -261,25 +231,18 @@ function confirmacion(f) {
   const nombre = String(f.nombre || '').trim().split(/\s+/)[0] || '';
   const conDiag = !!String(f.autodiagnostico || '').trim();
   const asunto = 'Hemos recibido tus datos · Café con DEX';
-  const p = t => `<p style="margin:0 0 14px;font:16px/1.6 Arial,sans-serif;color:#2b2a27">${t}</p>`;
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(asunto)}</title></head>
-<body style="margin:0;background:#F4F1EA;padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FBFAF7;border:1px solid #e3ddd1;border-radius:14px">
-<tr><td style="padding:32px">
-  <p style="margin:0 0 4px;font:400 26px Georgia,serif;letter-spacing:.3em;color:#0B0B0D">DEX</p>
-  <p style="margin:0 0 26px;font:600 10px Arial,sans-serif;letter-spacing:.32em;color:#0B0B0D">DIRECCIÓN EXTERNA</p>
-  ${p(`Hola${nombre ? ' ' + esc(nombre) : ''}:`)}
-  ${p(`Gracias por tu interés en DEX. Hemos recibido tus datos${f.clinica ? ` y los de <b>${esc(f.clinica)}</b>` : ''}.`)}
-  ${p('<b>Si ya has elegido día y hora</b>, te llegará la invitación de Google Calendar con el enlace de Google Meet. <b>Si aún no</b>, puedes elegirla aquí:')}
-  <p style="margin:6px 0 22px"><a href="${AGENDA}" style="display:inline-block;background:#0B0B0D;color:#F8F8F6;text-decoration:none;font:600 15px Arial,sans-serif;padding:14px 24px;border-radius:999px">Elegir día y hora →</a></p>
-  ${p('En el café, 30 minutos por videollamada, me cuentas cómo funciona hoy tu clínica, te doy una primera visión externa de por dónde empezaría y te digo con franqueza si DEX encaja o no.')}
-  ${conDiag ? '' : p(`Si tienes dos minutos antes, haz el <a href="${url('autodiagnostico/')}" style="color:#0B0B0D">autodiagnóstico gratuito</a>: así llego con tus respuestas delante y aprovechamos mejor el tiempo.`)}
-  <p style="margin:22px 0 4px;font:15px/1.5 Arial,sans-serif;color:#2b2a27">Un saludo,</p>
-  <p style="margin:0;font:600 15px Arial,sans-serif;color:#0B0B0D">Jose Rodríguez Horrillo</p>
-  <p style="margin:0 0 18px;font:14px Arial,sans-serif;color:#6b665d">Fundador de DEX · Dirección y gestión de clínicas dentales</p>
-  <p style="margin:0;font:12px/1.5 Arial,sans-serif;color:#8a8478">Recibes este correo porque dejaste tus datos para reservar un café en <a href="${SITE}/" style="color:#8a8478">dexdireccionygestion.com</a>. Si respondes, me llega directamente. <a href="${SITE}/privacidad/" style="color:#8a8478">Política de privacidad</a>.</p>
-</td></tr></table></td></tr></table></body></html>`;
+  const cuerpo = P(`Hola${nombre ? ' ' + esc(nombre) : ''}:`) +
+    P(`Gracias por tu interés en DEX. Hemos recibido tus datos${f.clinica ? ` y los de <b style="color:${C.ink}">${esc(f.clinica)}</b>` : ''}.`) +
+    P(`<b style="color:${C.ink}">Si ya has elegido día y hora</b>, te llegará la invitación de Google Calendar con el enlace de Google Meet. <b style="color:${C.ink}">Si aún no</b>, puedes elegirla aquí:`) +
+    BTN(AGENDA, 'Elegir día y hora') +
+    CAJA(EYEBROW('En el café · 30 min') + CHECKS([
+      'Me cuentas cómo funciona hoy tu clínica.',
+      'Te doy una primera visión externa de por dónde empezaría.',
+      'Te digo con franqueza si DEX encaja o no.'])) +
+    (conDiag ? '' : '<div style="height:14px;line-height:14px;font-size:0">&nbsp;</div>' + P(`Si tienes dos minutos antes, haz el ${LINK(url('autodiagnostico/'), 'autodiagnóstico gratuito')}: así llego con tus respuestas delante y aprovechamos mejor el tiempo.`));
+  const pie = `Recibes este correo porque dejaste tus datos para reservar un café en dexdireccionygestion.com. Si respondes, me llega directamente. ${PIE_LINK(`${SITE}/privacidad/`, 'Política de privacidad')}.`;
+  const html = plantilla({ asunto, previa: 'Elige día y hora para tu café de 30 minutos por videollamada.', eyebrow: 'Café con DEX',
+    titulo: 'Tu café con DEX', cursiva: 'está en marcha.', cuerpo, pie, utm: 'utm_source=confirmacion-cafe&utm_medium=email' });
   const text = [`Hola${nombre ? ' ' + nombre : ''}:`, '', 'Gracias por tu interés en DEX. Hemos recibido tus datos.', '',
     'Si ya has elegido día y hora, te llegará la invitación de Google Calendar con el enlace de Google Meet. Si aún no, puedes elegirla aquí:', AGENDA, '',
     'En el café, 30 minutos por videollamada, me cuentas cómo funciona hoy tu clínica, te doy una primera visión externa y te digo con franqueza si DEX encaja o no.', '',
