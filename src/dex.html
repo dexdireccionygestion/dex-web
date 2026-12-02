@@ -1599,10 +1599,10 @@ header.top{border-bottom:1px solid var(--band-line)}
       <article class="founder2">
         <figure class="f-video" id="founderVideo">
           <div class="fv-frame">
-            <video preload="none" playsinline poster="assets/video/dex-director-externo.webp" width="720" height="1280" aria-label="Jose Rodríguez Horrillo explica cómo funciona la dirección externa de DEX"><source src="assets/video/dex-director-externo.mp4" type="video/mp4"></video>
-            <button class="fv-play" type="button" aria-label="Ver el vídeo: cómo funciona la dirección externa, menos de 1 minuto"><span class="fv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="fv-t">Así funciona la dirección externa<small>Menos de 1 minuto</small></span></button>
+            <video preload="none" playsinline poster="assets/video/dex-jose-presentacion.webp" width="720" height="1280" aria-label="Jose Rodríguez Horrillo explica por qué fundó DEX y cómo trabaja"><source src="assets/video/dex-jose-presentacion.mp4" type="video/mp4"></video>
+            <button class="fv-play" type="button" aria-label="Ver el vídeo: así funciona DEX, 1 minuto"><span class="fv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="fv-t">Así funciona DEX<small>1 minuto</small></span></button>
           </div>
-          <figcaption>Jose explica qué hace un director externo en tu clínica y en qué se diferencia de un gerente en plantilla.</figcaption>
+          <figcaption>Jose explica en un minuto por qué fundó DEX y cómo trabaja con cada clínica.</figcaption>
         </figure>
         <div class="f-body">
           <blockquote>“Tu clínica tendrá a alguien que haga las preguntas difíciles, ordene las prioridades y sostenga el ritmo de dirección durante todo el año.”</blockquote>
@@ -3329,7 +3329,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest(".fv-play"); if(!b) return;
   const fig = b.closest(".f-video"), v = fig.querySelector("video");
   v.controls = true; fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
-  v.play().catch(()=>{}); track("video_play",{id:"director-externo-portada"});
+  v.play().catch(()=>{}); track("video_play",{id:"jose-presentacion-portada"});
 });
 
 const ICONS = {

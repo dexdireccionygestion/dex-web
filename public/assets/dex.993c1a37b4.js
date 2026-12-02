@@ -192,7 +192,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest(".fv-play"); if(!b) return;
   const fig = b.closest(".f-video"), v = fig.querySelector("video");
   v.controls = true; fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
-  v.play().catch(()=>{}); track("video_play",{id:"director-externo-portada"});
+  v.play().catch(()=>{}); track("video_play",{id:"jose-presentacion-portada"});
 });
 
 const ICONS = {
