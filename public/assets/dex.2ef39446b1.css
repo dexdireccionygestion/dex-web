@@ -1263,8 +1263,8 @@ dialog::backdrop{background:rgba(11,11,13,.6);backdrop-filter:blur(3px)}
 .fv-play{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:18px;border:0;border-radius:12px;background:linear-gradient(180deg,rgba(11,11,13,0) 40%,rgba(11,11,13,.82));color:#F8F8F6;cursor:pointer;text-align:left}
 .fv-ico{position:absolute;top:50%;left:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#F8F8F6;color:#0B0B0D;display:grid;place-items:center;padding-left:3px;box-shadow:0 0 0 0 rgba(248,248,246,.45);animation:fvPulse 2.4s ease-out infinite;transition:transform .2s}
 .fv-play:hover .fv-ico,.fv-play:focus-visible .fv-ico{transform:scale(1.08)}
-.fv-t{font:400 1.35rem/1.1 var(--f-display);display:grid;gap:6px}
-.fv-t small{font:600 .68rem/1 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--band-2)}
+.fv-t{font:400 1.3rem/1.15 var(--f-display);display:grid;gap:8px;max-width:12ch}
+.fv-t small{white-space:nowrap;font:600 .68rem/1 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--band-2)}
 @keyframes fvPulse{0%{box-shadow:0 0 0 0 rgba(248,248,246,.45)}70%{box-shadow:0 0 0 16px rgba(248,248,246,0)}100%{box-shadow:0 0 0 0 rgba(248,248,246,0)}}
 @media (prefers-reduced-motion:reduce){.fv-ico{animation:none}}
 .founder2.fv-on .fv-play{display:none}

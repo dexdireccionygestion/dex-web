@@ -71,7 +71,7 @@ LEGALES = {'aviso-legal', 'privacidad', 'cookies'}  # noindex y fuera del sitema
 LASTMOD = ROOT / 'src' / 'lastmod.json'  # huella del contenido de cada página y fecha del último cambio real
 # Vídeos: página → (archivo, título, descripción, fecha de subida, duración ISO)
 VIDEOS = {
-    '': ('dex-jose-presentacion', 'Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica en qué consiste la dirección externa de clínicas dentales.', '2026-12-01'),
+    '': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
     'consultoria-dental-madrid': ('dex-jose-presentacion', 'Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica en qué consiste la dirección externa de clínicas dentales.', '2026-12-01'),
     'consultoria-clinicas-dentales': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
     'blog-gerente': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
