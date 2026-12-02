@@ -188,6 +188,12 @@ function initAnalytics(){
   document.head.appendChild(s);
 }
 document.addEventListener("click", e => { const t = e.target.closest("[data-track]"); if(t) track("cta_click",{id:t.dataset.track}); });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fv-play"); if(!b) return;
+  const fig = b.closest(".f-video"), v = fig.querySelector("video");
+  v.controls = true; fig.closest(".founder2")?.classList.add("fv-on"); b.hidden = true;
+  v.play().catch(()=>{}); track("video_play",{id:"jose-presentacion"});
+});
 
 const ICONS = {
   scope:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/>',
