@@ -1260,7 +1260,11 @@ dialog::backdrop{background:rgba(11,11,13,.6);backdrop-filter:blur(3px)}
 .pc-meta{font-size:.85rem;color:var(--taupe);margin-top:4px}
 .post-by{margin:0;font-size:.92rem;color:var(--band-2)}
 .post{max-width:760px;padding-block:clamp(40px,6vw,72px);font-size:1.06rem;line-height:1.72}
-.post h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.2;margin:2.2em 0 .6em}
+.post h2,.post h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.2;margin:2.2em 0 .6em}
+.seo-sec h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px}.seo-sec .lede{max-width:62ch;margin:0 0 26px;color:var(--ink-2)}
+.seo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.seo-grid>div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.seo-grid h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:1.25rem;line-height:1.2;margin:0 0 8px}.seo-grid p,.seo-grid li{color:var(--ink-2);font-size:.95rem;line-height:1.55}.seo-grid p{margin:0 0 8px}.seo-grid ul{margin:0;padding-left:18px}.seo-grid .k{font:600 .7rem/1.2 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);margin:0 0 8px}
+@media (max-width:760px){.seo-grid{grid-template-columns:1fr}}
 .post p{margin:0 0 1em}
 .post ul,.post ol{margin:0 0 1.2em;padding-left:1.3em}
 .post li{margin-bottom:.5em}
@@ -1666,6 +1670,51 @@ header.top{border-bottom:1px solid var(--band-line)}
     <div class="pk-dir" id="pkDir"></div>
     <div class="packs" id="packs"></div>
     <div class="implant" id="packsNote"></div>
+  </div>
+</section>
+
+<!-- 5b · GUÍAS PARA PROPIETARIOS -->
+<section id="guias" aria-labelledby="h-guias">
+  <div class="wrap">
+    <div class="faqm-head"><div><p class="eyebrow">Guías para propietarios</p><h2 id="h-guias">Lo que más nos preguntan, explicado desde dentro.</h2></div><a class="link" href="#blog" data-track="home_blog">Ver todas las guías →</a></div>
+    <div class="post-grid">
+      <a class="post-card" href="#gestion-clinicas-dentales" data-track="home_guia_gestion-clinicas-dentales">
+        <span class="pc-tag">Guía</span>
+        <h3>Gestión de clínicas dentales: guía completa en 8 áreas</h3>
+        <p>Qué mirar en cada área, qué suele fallar y por dónde empezar.</p>
+        <span class="pc-meta">Lectura de 12 min</span>
+      </a>
+      <a class="post-card" href="#blog-facturacion" data-track="home_guia_blog-facturacion">
+        <span class="pc-tag">Diagnóstico y datos</span>
+        <h3>Cómo aumentar la facturación de tu clínica dental sin captar más pacientes</h3>
+        <p>Presupuestos pendientes, huecos, revisiones y tarifas: el margen que ya tienes dentro.</p>
+        <span class="pc-meta">Lectura de 8 min</span>
+      </a>
+      <a class="post-card" href="#blog-presupuestos" data-track="home_guia_blog-presupuestos">
+        <span class="pc-tag">Primeras visitas y presupuestos</span>
+        <h3>Cómo mejorar la aceptación de presupuestos en tu clínica dental</h3>
+        <p>La mayoría de presupuestos no se pierden en la consulta, sino en los días siguientes.</p>
+        <span class="pc-meta">Lectura de 8 min</span>
+      </a>
+      <a class="post-card" href="#blog-indicadores" data-track="home_guia_blog-indicadores">
+        <span class="pc-tag">Objetivos y cuadro de mando</span>
+        <h3>Los 8 indicadores que todo propietario debería revisar cada mes</h3>
+        <p>Qué medir, cómo calcularlo y qué decisión sale de cada número.</p>
+        <span class="pc-meta">Lectura de 9 min</span>
+      </a>
+      <a class="post-card" href="#blog-gerente" data-track="home_guia_blog-gerente">
+        <span class="pc-tag">Dirección y propiedad</span>
+        <h3>Gerente en plantilla o dirección externa: cómo decidir</h3>
+        <p>Qué aporta cada opción, cuánto cuesta y cinco preguntas para elegir.</p>
+        <span class="pc-meta">Lectura de 8 min</span>
+      </a>
+      <a class="post-card" href="#consultoria-dental-madrid" data-track="home_guia_consultoria-dental-madrid">
+        <span class="pc-tag">Madrid</span>
+        <h3>Consultoría y gestión de clínicas dentales en Madrid</h3>
+        <p>Cómo trabajamos con clínicas de la Comunidad de Madrid: visitas a la clínica y trabajo en remoto.</p>
+        <span class="pc-meta">Para clínicas de Madrid</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -3247,9 +3296,9 @@ function track(name, data={}){
 }
 function initAnalytics(){
   const A = CONFIG.analytics;
-  if(!A.enabled || document.getElementById("umami") || location.hostname.replace(/^www\./,"") !== A.dominio) return;
+  if(!A.enabled || document.getElementById("umami-script") || location.hostname.replace(/^www\./,"") !== A.dominio) return;
   const s = document.createElement("script");
-  s.id = "umami"; s.defer = true; s.src = A.src;
+  s.id = "umami-script"; s.defer = true; s.src = A.src;
   s.dataset.websiteId = A.websiteId; s.dataset.domains = A.dominio + ",www." + A.dominio; s.dataset.doNotTrack = "true";
   document.head.appendChild(s);
 }

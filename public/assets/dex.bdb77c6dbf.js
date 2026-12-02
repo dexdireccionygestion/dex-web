@@ -181,9 +181,9 @@ function track(name, data={}){
 }
 function initAnalytics(){
   const A = CONFIG.analytics;
-  if(!A.enabled || document.getElementById("umami") || location.hostname.replace(/^www\./,"") !== A.dominio) return;
+  if(!A.enabled || document.getElementById("umami-script") || location.hostname.replace(/^www\./,"") !== A.dominio) return;
   const s = document.createElement("script");
-  s.id = "umami"; s.defer = true; s.src = A.src;
+  s.id = "umami-script"; s.defer = true; s.src = A.src;
   s.dataset.websiteId = A.websiteId; s.dataset.domains = A.dominio + ",www." + A.dominio; s.dataset.doNotTrack = "true";
   document.head.appendChild(s);
 }

@@ -10,7 +10,7 @@ La web publicada tiene una página real por sección, cada una solo con su conte
 
 Uso:  python3 src/build.py
 """
-import datetime, hashlib, html, json, pathlib, re, shutil
+import datetime, hashlib, html, json, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src' / 'dex.html'
@@ -67,6 +67,80 @@ PAGES = {
     'cookies': ('Política de cookies · DEX Dirección y Gestión', 'Qué cookies y almacenamiento local usa la web de DEX Dirección y Gestión y cómo gestionarlos.', '0.2', 'page', None),
 }
 BREAD_NAMES = {'blog': 'Blog'}
+LEGALES = {'aviso-legal', 'privacidad', 'cookies'}  # noindex y fuera del sitemap
+LASTMOD = ROOT / 'src' / 'lastmod.json'  # huella del contenido de cada página y fecha del último cambio real
+# Vídeos: página → (archivo, título, descripción, fecha de subida, duración ISO)
+VIDEOS = {
+    '': ('dex-jose-presentacion', 'Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica en qué consiste la dirección externa de clínicas dentales.', '2026-12-01'),
+    'consultoria-dental-madrid': ('dex-jose-presentacion', 'Jose Rodríguez Horrillo presenta DEX', 'Jose Rodríguez Horrillo, fundador de DEX, explica en qué consiste la dirección externa de clínicas dentales.', '2026-12-01'),
+    'consultoria-clinicas-dentales': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
+    'blog-gerente': ('dex-director-externo', 'Qué hace un director externo en una clínica dental', 'Jose Rodríguez Horrillo explica qué hace un director externo en una clínica dental y en qué se diferencia de un gerente en plantilla.', '2026-12-01'),
+    'blog-equipo': ('dex-equipo-roles', 'Funciones y responsables en el equipo de una clínica dental', 'Jose Rodríguez Horrillo explica cómo repartir funciones y responsables en el equipo de una clínica dental.', '2026-12-01'),
+}
+
+
+def video_ld(key):
+    v = VIDEOS.get(key)
+    if not v:
+        return None
+    f = OUT / 'assets' / 'video' / f'{v[0]}.mp4'
+    dur = None
+    try:
+        sec = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)],
+                                   capture_output=True, text=True, check=True).stdout.strip())
+        dur = f'PT{int(sec // 60)}M{int(round(sec % 60))}S'
+    except Exception:
+        pass
+    ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": v[1], "description": v[2],
+          "thumbnailUrl": f'{BASE}/assets/video/{v[0]}.webp', "contentUrl": f'{BASE}/assets/video/{v[0]}.mp4',
+          "uploadDate": v[3] + 'T09:00:00+01:00', "inLanguage": "es-ES", "publisher": ORG}
+    if dur:
+        ld["duration"] = dur
+    return ld
+
+
+def config_data(js):
+    """Lee el objeto CONFIG del JS (plan de 12 meses y autodiagnóstico) para escribirlo también en HTML."""
+    m = re.search(r'^const CONFIG = (\{.*?^\});', js, re.S | re.M)
+    out = subprocess.run(['node', '-e', 'const CONFIG = ' + m.group(1) + ';process.stdout.write(JSON.stringify({plan:CONFIG.plan,diagnostico:CONFIG.diagnostico}))'],
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+LECTURA = {  # área del autodiagnóstico → artículo
+    'Diagnóstico y datos': 'blog-gabinete', 'Objetivos y cuadro de mando': 'blog-indicadores', 'Equipo y organización': 'blog-equipo',
+    'Protocolos por puesto': 'blog-protocolos', 'Experiencia del paciente': 'blog-agenda', 'Primeras visitas y presupuestos': 'blog-presupuestos',
+    'Captación y marketing': 'blog-captacion', 'Costes, caja y herramientas': 'blog-cierre-mes',
+}
+
+
+def seo_metodo(cfg):
+    """Las 4 fases del plan en HTML: el calendario interactivo se dibuja con JavaScript y Google no siempre lo lee."""
+    fases = ''
+    n = 0
+    for f in cfg['plan']:
+        meses = ''
+        for m in f['meses']:
+            n += 1
+            meses += f'<p><b>Mes {n} · {h(m["t"])}.</b> ' + ' '.join(h(x) for x in m['i']) + '</p>'
+        fases += f'<div><p class="k">Meses {n - len(f["meses"]) + 1} a {n}</p><h3>{h(f["nombre"])}</h3>{meses}</div>'
+    return ('<section class="m-sec seo-sec alt"><div class="wrap"><h2>Las cuatro fases del año, mes a mes</h2>'
+            '<p class="lede">El plan de dirección externa de DEX dura 12 meses y se ordena en cuatro trimestres. Cada uno tiene un objetivo, '
+            'entregables con fecha y una medición del DEX Score para comprobar el avance con datos.</p>'
+            f'<div class="seo-grid">{fases}</div></div></section>\n')
+
+
+def seo_diag(cfg):
+    """Las 8 áreas del autodiagnóstico en HTML, con su pregunta y la guía de cada una."""
+    items = ''
+    for a in cfg['diagnostico']:
+        k = LECTURA.get(a['area'])
+        link = f' <a class="link" href="#{k}">Leer la guía →</a>' if k else ''
+        items += f'<div><h3>{h(a["area"])}</h3><p><b>La pregunta:</b> {h(a["q"])}</p><p><b>Qué ganas al mejorarla:</b> {h(a["gana"])}{link}</p></div>'
+    return ('<section class="m-sec seo-sec"><div class="wrap"><h2>Qué mide el autodiagnóstico</h2>'
+            '<p class="lede">El autodiagnóstico de DEX revisa en 2 minutos las ocho áreas de la gestión de una clínica dental. Responde con lo que pasa hoy, '
+            'no con lo que te gustaría: al final verás una puntuación orientativa sobre 100 y las tres áreas por las que conviene empezar.</p>'
+            f'<div class="seo-grid">{items}</div></div></section>\n')
 
 
 def text(x):
@@ -146,6 +220,7 @@ def main():
     css = css.replace('url("assets/', 'url("/assets/').replace("url('assets/", "url('/assets/")
     js = js.replace('"assets/', '"/assets/').replace(', assets/', ', /assets/')
 
+    cfg = config_data(js)
     pre, home, pages, post = split_blocks(body)
     keys = set(pages)
     missing = keys - set(PAGES)
@@ -186,8 +261,22 @@ def main():
     home_desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)">', head).group(1))
     home_ld = [{"@context": "https://schema.org", "@graph": org_nodes + [
         {"@type": "WebSite", "name": "DEX Dirección y Gestión", "url": BASE + '/', "inLanguage": "es-ES"}]}]
+    if video_ld(''):
+        home_ld.append(video_ld(''))
     (OUT / 'index.html').write_text(doc(HOME[0], home_desc, BASE + '/', home, home_ld))
-    urls = [(BASE + '/', '1.0', TODAY)]
+    marcas = json.loads(LASTMOD.read_text()) if LASTMOD.exists() else {}
+
+    def lastmod(key, contenido, inicial=None):
+        """Fecha del último cambio real del contenido de la página (no la del despliegue)."""
+        huella = hashlib.sha256(contenido.encode()).hexdigest()[:16]
+        prev = marcas.get(key)
+        if not prev:
+            marcas[key] = [huella, inicial or TODAY]
+        elif prev[0] != huella:
+            marcas[key] = [huella, TODAY]
+        return marcas[key][1]
+
+    urls = [(BASE + '/', '1.0', lastmod('', home))]
 
     for key, (title, desc, prio, kind, parent) in PAGES.items():
         blk = pages[key]
@@ -202,6 +291,14 @@ def main():
             attrs += ' class="as-h2"'
         blk = blk[:h2.start()] + f'<h1{attrs}>{h2.group(2)}</h1>' + blk[h2.end():]
         blk = blk.replace(f'<div class="page" data-page="{key}" hidden>', f'<div class="page" data-page="{key}">', 1)
+        if kind == 'post':  # subtítulos del artículo como H2 (el título es el H1)
+            blk = re.sub(r'(<article class="post[^"]*">)(.*?)(</article>)',
+                         lambda m: m.group(1) + m.group(2).replace('<h3', '<h2').replace('</h3>', '</h2>') + m.group(3), blk, flags=re.S)
+        if key == 'metodo':
+            blk = blk.replace('  <section class="band page-cta">', seo_metodo(cfg) + '  <section class="band page-cta">', 1)
+        if key == 'autodiagnostico':
+            i = blk.rindex('</div>')
+            blk = blk[:i] + seo_diag(cfg) + blk[i:]
         main_html = '\n<div id="home" hidden></div>\n' + blk
         url = f'{BASE}/{key}/'
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE + '/'}]
@@ -225,10 +322,13 @@ def main():
                         "serviceType": "Dirección y gestión externa de clínicas dentales", "provider": ORG,
                         "areaServed": {"@type": "AdministrativeArea", "name": "Comunidad de Madrid"},
                         "url": url, "description": desc})
+        if video_ld(key):
+            lds.append(video_ld(key))
         d = OUT / key
         d.mkdir(exist_ok=True)
-        (d / 'index.html').write_text(doc(title, desc, url, main_html, lds))
-        urls.append((url, prio, TODAY))
+        (d / 'index.html').write_text(doc(title, desc, url, main_html, lds, robots='noindex, follow' if key in LEGALES else None))
+        if key not in LEGALES:
+            urls.append((url, prio, lastmod(key, pages[key], PUBLICADO.get(key))))
         print(f'{key:30} {len((d / "index.html").read_text()) // 1024:4} KB  {title}')
 
     print(f'{"(portada)":30} {len((OUT / "index.html").read_text()) // 1024:4} KB   css {len(css) // 1024} KB · js {len(js_links) // 1024} KB')
@@ -247,6 +347,7 @@ def main():
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{p}</priority></url>\n' for u, p, lm in urls)
     sm += '</urlset>\n'
     (OUT / 'sitemap.xml').write_text(sm)
+    LASTMOD.write_text(json.dumps(marcas, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
 
 
