@@ -9,15 +9,16 @@
  * Variables de entorno (Netlify > Site configuration > Environment variables):
  *   EMAIL_PROVIDER   "brevo" o "resend"
  *   EMAIL_API_KEY    clave de la API del proveedor
- *   EMAIL_FROM       remitente, p. ej. informe@dexdireccionygestion.com (verificado en el proveedor)
+ *   (remitente)      todos los correos salen desde jrodriguez@dexdireccionygestion.com, el buzón real de Jose,
+ *                    y las respuestas le llegan ahí. La antigua EMAIL_FROM (informe@, que no existe) ya no se usa.
  *   EMAIL_FROM_NAME  nombre del remitente (opcional; por defecto "Jose Rodríguez · DEX")
- *   EMAIL_REPLY_TO   a dónde llegan las respuestas (opcional; por defecto jrodriguez@dexdireccionygestion.com)
  *   BREVO_LIST_ID    lista de Brevo para los artículos mensuales (opcional)
- * Si faltan EMAIL_PROVIDER, EMAIL_API_KEY o EMAIL_FROM, la función no envía nada (Jose sigue recibiendo el aviso de Netlify).
+ * Si faltan EMAIL_PROVIDER o EMAIL_API_KEY, la función no envía nada (Jose sigue recibiendo el aviso de Netlify).
  */
 const { enlaceBaja } = require('../lib/baja');
 const { plantilla, P, EYEBROW, H2, LINK, BTN, CHECKS, CAJA, PIE_LINK, C, DISPLAY, BODY } = require('../lib/plantilla');
 const SITE = 'https://dexdireccionygestion.com';
+const REMITENTE = 'jrodriguez@dexdireccionygestion.com';
 const UTM = 'utm_source=informe-autodiagnostico&utm_medium=email';
 
 const AREAS = {
@@ -209,9 +210,9 @@ async function programarSecuencia(to, d) {
 }
 
 async function enviar({ to, asunto, html, text, tipo = 'autodiagnostico', programado, baja }) {
-  const P = (process.env.EMAIL_PROVIDER || '').toLowerCase(), key = process.env.EMAIL_API_KEY, from = process.env.EMAIL_FROM;
+  const P = (process.env.EMAIL_PROVIDER || '').toLowerCase(), key = process.env.EMAIL_API_KEY, from = REMITENTE;
   const name = process.env.EMAIL_FROM_NAME || 'Jose Rodríguez · DEX';
-  const reply = process.env.EMAIL_REPLY_TO || 'jrodriguez@dexdireccionygestion.com';
+  const reply = REMITENTE;
   if (P === 'brevo') {
     return fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ sender: { name, email: from }, to: [{ email: to }], replyTo: { email: reply }, subject: asunto, htmlContent: html, textContent: text, tags: [tipo] }) });
@@ -263,7 +264,7 @@ exports.handler = async (event) => {
     const { payload } = JSON.parse(event.body || '{}');
     const form = payload && payload.form_name;
     if (form !== 'autodiagnostico' && form !== 'reserva') return { statusCode: 200, body: 'ignorado' };
-    if (!process.env.EMAIL_PROVIDER || !process.env.EMAIL_API_KEY || !process.env.EMAIL_FROM) return { statusCode: 200, body: 'envío no configurado' };
+    if (!process.env.EMAIL_PROVIDER || !process.env.EMAIL_API_KEY) return { statusCode: 200, body: 'envío no configurado' };
     const f = payload.data || {};
     const to = String(f.correo || f.email || '').trim();
     if (!EMAIL_RE.test(to)) return { statusCode: 200, body: 'sin correo válido' };

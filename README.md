@@ -14,7 +14,7 @@ Cuando alguien pide su informe, el formulario `autodiagnostico` llega a Netlify 
 `netlify/functions/submission-created.js` le envía el informe por correo (prioridades, qué hacer este mes y
 qué leer). Si marcó la casilla de artículos mensuales, se le da de alta en la lista de Brevo.
 
-Estado (18/11/2026): activo con **Resend** (dominio verificado en Resend, región Irlanda; variables EMAIL_PROVIDER, EMAIL_FROM, EMAIL_REPLY_TO y EMAIL_API_KEY en Netlify).
+Estado (18/11/2026): activo con **Resend** (dominio verificado en Resend, región Irlanda; variables EMAIL_PROVIDER y EMAIL_API_KEY en Netlify). Desde el 2/12/2026 todos los correos salen desde jrodriguez@dexdireccionygestion.com y las respuestas llegan ahí; EMAIL_FROM y EMAIL_REPLY_TO ya no se usan.
 La misma función envía también un correo de confirmación a quien deja sus datos para el café (formulario `reserva`).
 
 Para configurarlo con Brevo en su lugar:
@@ -23,7 +23,7 @@ Para configurarlo con Brevo en su lugar:
    (añadir en Squarespace los registros DNS que indique Brevo). Crear una lista «Artículos DEX» y anotar su número.
 3. En Brevo, crear una clave de API (SMTP & API > API keys).
 4. En Netlify > Site configuration > Environment variables, añadir:
-   `EMAIL_PROVIDER=brevo`, `EMAIL_API_KEY=<clave>`, `EMAIL_FROM=informe@dexdireccionygestion.com`, `BREVO_LIST_ID=<número>`.
+   `EMAIL_PROVIDER=brevo`, `EMAIL_API_KEY=<clave>`, `BREVO_LIST_ID=<número>`.
 5. En `src/dex.html`, poner `informeAuto: true` en `CONFIG.form` y añadir Brevo a `CONFIG.legal.proveedores`.
 
 También funciona con Resend (`EMAIL_PROVIDER=resend`), sin la lista de suscriptores.

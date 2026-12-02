@@ -54,8 +54,8 @@ exports.handler = async (event) => {
     if ((process.env.EMAIL_PROVIDER || '').toLowerCase() === 'resend' && process.env.EMAIL_API_KEY) {
       await Promise.all(d.i.slice(0, 5).map(id => cancelar(id).catch(e => console.error('Cancelar', id, e))));
     }
-    const aviso = process.env.EMAIL_REPLY_TO || 'jrodriguez@dexdireccionygestion.com';
-    if (process.env.EMAIL_PROVIDER && process.env.EMAIL_API_KEY && process.env.EMAIL_FROM) {
+    const aviso = 'jrodriguez@dexdireccionygestion.com';
+    if (process.env.EMAIL_PROVIDER && process.env.EMAIL_API_KEY) {
       const asunto = `Baja de artículos: ${d.e}`;
       const r = await enviar({ to: aviso, tipo: 'baja', asunto,
         html: `<p style="font:15px Arial,sans-serif">${esc(d.e)} se ha dado de baja de los correos de seguimiento y de los artículos mensuales.</p>
